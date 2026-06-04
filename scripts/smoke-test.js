@@ -22,6 +22,15 @@ loadEnvFile();
 
 const base = process.env.SMOKE_BASE_URL || "http://127.0.0.1:4748";
 
+function isLocalSmokeBase(value) {
+  try {
+    const hostname = new URL(value).hostname.toLowerCase();
+    return hostname === "127.0.0.1" || hostname === "localhost" || hostname === "::1";
+  } catch {
+    return false;
+  }
+}
+
 async function request(path, options = {}) {
   const response = await fetch(`${base}${path}`, options);
   const text = await response.text();
@@ -105,10 +114,12 @@ async function main() {
 
   let owner = login.body?.user || null;
   let cookie = login.response.headers.get("set-cookie")?.split(";")[0];
-  if (login.body?.needsTwoFactor && !owner) {
+  if (login.body?.needsTwoFactor && !owner && isLocalSmokeBase(base)) {
     smokeSession = await createSmokeOwnerSession(process.env.SMOKE_OWNER_EMAIL || "kritix47@gmail.com");
     owner = smokeSession.owner;
     cookie = smokeSession.cookie;
+  } else if (login.body?.needsTwoFactor && !owner) {
+    throw new Error("Production smoke cannot use the local SQLite session fallback. Disable owner 2FA for launch smoke or use a production-safe test login path.");
   }
   assert(owner?.role === "owner", "Owner login should return owner role.");
   assert(cookie, "Login should set a session cookie.");

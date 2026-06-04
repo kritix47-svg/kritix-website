@@ -12,10 +12,12 @@
     "start": "node server.js",
     "dev": "node server.js",
     "check": "node --check server.js && node --check script.js",
-    "test": "npm run check && npm run test:db && npm run test:server-db && npm run smoke",
+    "test": "npm run check && npm run test:db && npm run test:server-db && npm run test:launch && npm run smoke",
     "test:db": "node tests/db-adapter.test.js",
     "test:server-db": "node tests/server-db-readiness.test.js",
+    "test:launch": "node tests/launch-readiness.test.js",
     "smoke": "node scripts/smoke-test.js",
+    "owner:ensure": "node scripts/ensure-owner.js",
     "export:sqlite": "node scripts/export-sqlite.js",
     "db:apply": "node scripts/apply-postgres-schema.js"
   },
