@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>KriTix | File Share</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <canvas id="particle-field" aria-hidden="true"></canvas><div class="scanlines" aria-hidden="true"></div>
+    <header class="site-header" data-header>
+      <a class="brand" href="index.html#home" aria-label="KriTix home"><img class="brand-mark" src="assets/brand/logo/kritix-logo-white.png" data-dark-src="assets/brand/logo/kritix-logo-white.png" data-light-src="assets/brand/logo/kritix-logo-black.png" alt=""><img class="brand-wordmark" src="assets/brand/name/kritix-name-white.png" data-dark-src="assets/brand/name/kritix-name-white.png" data-light-src="assets/brand/name/kritix-name-black.png" alt="KriTix"></a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" data-nav-toggle><span></span><span></span><span></span></button>
+      <nav class="site-nav" data-nav><a href="index.html#home">Home</a><a href="index.html#gear">Store</a><a href="index.html#picks">Picks</a><a href="index.html#blog">Blog</a><a href="support.html">Support</a><a href="members.html">Members</a><a href="groups.html">Groups</a><a href="file-share.html" class="active">File Share</a><a href="forum.html">Forum</a><a href="moderation.html">Moderation</a><a href="admin.html">Admin</a></nav>
+      <div class="header-actions"><a class="account-button" href="index.html#join">Sign In</a><button class="account-button logout-button" type="button" data-header-logout hidden>Log Out</button><a class="store-button" href="https://kritix.creator-spring.com" target="_blank" rel="noopener"><span>Spring Store</span><strong aria-hidden="true"></strong></a><button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false" data-theme-toggle><span class="theme-toggle-track" aria-hidden="true"><span class="theme-toggle-knob"></span></span><span data-theme-label>Night</span></button></div>
+    </header>
+    <main>
+      <section class="section page-hero">
+        <p class="eyebrow">C L I P S</p>
+        <h1>File share approval lane.</h1>
+        <p class="hero-copy">Submit member clip links for review without using website storage. Approved clips can rotate onto the homepage community uploads for 14 days.</p>
+      </section>
+      <section class="section page-layout file-share-workbench">
+        <div class="page-panel upload-dashboard-panel">
+          <div class="board-header">
+            <div>
+              <p class="eyebrow">U R L &nbsp; S H A R E</p>
+              <h2>Submit clip links.</h2>
+            </div>
+            <span class="upload-status-pill" data-status="pending">Private review</span>
+          </div>
+          <div class="upload-limit-strip" aria-label="Current upload access">
+            <div><span>Tier</span><strong data-file-share-tier>Checking</strong></div>
+            <div><span>Weekly slots</span><strong data-file-share-quota>--</strong></div>
+            <div><span>Used</span><strong data-file-share-used>--</strong></div>
+            <div><span>Window</span><strong>7 days</strong></div>
+          </div>
+          <div class="upload-rules">
+            <div>
+              <strong>Submission rules</strong>
+              <span>Use public clip URLs from YouTube, TikTok, Twitch, Kick, Facebook, Instagram, X, or Rumble. No storage used.</span>
+            </div>
+            <label>
+              <input type="checkbox" data-upload-consent="owner">
+              <span>I own this clip or have permission to upload it.</span>
+            </label>
+            <label>
+              <input type="checkbox" data-upload-consent="website">
+              <span>I allow KriTix to display this clip on the website after review.</span>
+            </label>
+            <label>
+              <input type="checkbox" data-upload-consent="social">
+              <span>I also allow KriTix to repost this clip on social platforms.</span>
+            </label>
+            <p data-upload-status role="status" data-file-share-status>Choose consent first, then submit your clip URL.</p>
+            <div class="upload-confirmation" data-upload-confirmation hidden></div>
+          </div>
+          <form class="clip-url-form" data-clip-url-form>
+            <label>
+              <span>Clip URL</span>
+              <input type="url" name="sourceUrl" placeholder="https://..." required>
+            </label>
+            <label>
+              <span>Clip title</span>
+              <input type="text" name="title" maxlength="120" placeholder="Example: Squad wipe on Reforger" required>
+            </label>
+            <label>
+              <span>Platform</span>
+              <select name="platform">
+                <option value="">Auto detect</option>
+                <option>YouTube</option>
+                <option>TikTok</option>
+                <option>Twitch</option>
+                <option>Kick</option>
+                <option>Facebook</option>
+                <option>Instagram</option>
+                <option>X</option>
+                <option>Rumble</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label>
+              <span>Game</span>
+              <input type="text" name="game" maxlength="80" placeholder="Arma 3, PUBG, Warzone...">
+            </label>
+            <label>
+              <span>Notes</span>
+              <textarea name="notes" rows="3" placeholder="Game, context, or anything moderation should know"></textarea>
+            </label>
+            <button class="button primary file-share-upload-button" type="submit">Submit URL for review</button>
+          </form>
+          <div class="file-upload-paused">
+            <strong>File uploads paused</strong>
+            <span>Direct MP4 uploads will stay off until storage is decided. URL submissions keep this free.</span>
+          </div>
+        </div>
+        <aside class="page-panel member-profile-panel file-share-profile" data-member-profile>
+          <p class="eyebrow">P R O F I L E</p>
+          <h2>Loading</h2>
+          <p>Checking your upload access...</p>
+        </aside>
+      </section>
+      <section class="section file-share-rule-grid">
+        <article class="page-card"><span>URL</span><h3>No storage cost</h3><p>Submit links first so the site does not pay to host community videos.</p></article>
+        <article class="page-card"><span>2-10</span><h3>Weekly slots</h3><p>Loadout gets 2 uploads, Killstreak gets 5, Prestige gets 10 uploads per week.</p></article>
+        <article class="page-card"><span>Consent</span><h3>Website + social</h3><p>Website display consent is required. Social repost permission stays optional.</p></article>
+        <article class="page-card"><span>Review</span><h3>Approval</h3><p>Uploads are reviewed before public display to protect the brand and community.</p></article>
+      </section>
+      <section class="section admin-table-wrap page-panel member-dashboard file-share-history" data-member-dashboard>
+        <div class="board-header">
+          <div>
+            <p class="eyebrow">H I S T O R Y</p>
+            <h2>Your upload queue.</h2>
+          </div>
+          <a class="button ghost" href="members.html">Member profile</a>
+        </div>
+        <p data-member-status role="status">Loading upload history...</p>
+        <div class="member-upload-list" data-member-uploads></div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="contact">
+      <div class="footer-contact">
+        <h2>Contact me</h2>
+        <p>so we can create creative projects together</p>
+        <div class="contact-links">
+          <a href="mailto:admin@kritix.co.za">admin@kritix.co.za</a>
+          <span aria-hidden="true">|</span>
+          <a href="tel:0618802467">0618802467</a>
+        </div>
+        <nav class="social-links" aria-label="KriTix social links">
+          <a href="http://www.facebook.com/kritix47/" target="_blank" rel="noopener" aria-label="Facebook">
+            <img class="social-icon" src="assets/social-icons/facebook.svg" alt="">
+          </a>
+          <a href="https://kick.com/kritix" target="_blank" rel="noopener" aria-label="Kick">
+            <img class="social-icon" src="assets/social-icons/kick.svg" alt="">
+          </a>
+          <a href="https://www.youtube.com/@kritix47/" target="_blank" rel="noopener" aria-label="YouTube">
+            <img class="social-icon" src="assets/social-icons/youtube.svg" alt="">
+          </a>
+          <a href="https://discord.gg/PafbQGC7kB" target="_blank" rel="noopener" aria-label="Discord">
+            <img class="social-icon" src="assets/social-icons/discord.svg" alt="">
+          </a>
+          <a href="http://www.tiktok.com/@kritix47/" target="_blank" rel="noopener" aria-label="TikTok">
+            <img class="social-icon" src="assets/social-icons/tiktok.svg" alt="">
+          </a>
+          <a href="http://www.instagram.com/kritix_47/" target="_blank" rel="noopener" aria-label="Instagram">
+            <img class="social-icon" src="assets/social-icons/instagram.svg" alt="">
+          </a>
+          <a href="https://x.com/kritix47" target="_blank" rel="noopener" aria-label="X">
+            <img class="social-icon" src="assets/social-icons/x.svg" alt="">
+          </a>
+          <a href="https://www.twitch.tv/kritix47" target="_blank" rel="noopener" aria-label="Twitch">
+            <img class="social-icon" src="assets/social-icons/twitch.svg" alt="">
+          </a>
+          <a href="https://rumble.com/kritix" target="_blank" rel="noopener" aria-label="Rumble">
+            <img class="social-icon" src="assets/social-icons/rumble.svg" alt="">
+          </a>
+        </nav>
+        <div class="policy-links" aria-label="Policy links">
+          <a href="index.html#safety">Privacy & safety rules</a>
+          <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="cookies.html">Cookies</a><a href="upload-terms.html">Upload Terms</a><a href="affiliate-disclosure.html">Affiliate Disclosure</a>
+          <a href="#privacy-settings" data-open-consent>Privacy settings</a>
+          <a href="build-log.html">Build log</a>
+        </div>
+      </div>
+      <form class="footer-subscribe">
+        <h3>Join my mailing list</h3>
+        <label>
+          <span>Email</span>
+          <input type="email" placeholder="Enter your email here*" aria-label="Email address">
+        </label>
+        <button type="button">Subscribe Now</button>
+        <small>(c) 2035 by Jacques Burger</small>
+      </form>
+      <a class="back-top" href="#home">Back to top</a>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
+
+
+

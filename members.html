@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>KriTix | Members</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <canvas id="particle-field" aria-hidden="true"></canvas>
+    <div class="scanlines" aria-hidden="true"></div>
+    <header class="site-header" data-header>
+      <a class="brand" href="index.html#home" aria-label="KriTix home">
+        <img class="brand-mark" src="assets/brand/logo/kritix-logo-white.png" data-dark-src="assets/brand/logo/kritix-logo-white.png" data-light-src="assets/brand/logo/kritix-logo-black.png" alt="">
+        <img class="brand-wordmark" src="assets/brand/name/kritix-name-white.png" data-dark-src="assets/brand/name/kritix-name-white.png" data-light-src="assets/brand/name/kritix-name-black.png" alt="KriTix">
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" data-nav-toggle><span></span><span></span><span></span></button>
+      <nav class="site-nav" data-nav>
+        <a href="index.html#home">Home</a>
+        <a href="index.html#gear">Store</a>
+        <a href="index.html#picks">Picks</a>
+        <a href="index.html#blog">Blog</a>
+        <a href="support.html">Support</a>
+        <a href="members.html" class="active">Members</a>
+        <a href="groups.html">Groups</a>
+        <a href="file-share.html">File Share</a>
+        <a href="forum.html">Forum</a>
+        <a href="moderation.html">Moderation</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+      <div class="header-actions"><a class="account-button" href="index.html#join">Sign In</a><button class="account-button logout-button" type="button" data-header-logout hidden>Log Out</button>
+        <a class="store-button" href="https://kritix.creator-spring.com" target="_blank" rel="noopener"><span>Spring Store</span><strong aria-hidden="true"></strong></a>
+        <button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false" data-theme-toggle><span class="theme-toggle-track" aria-hidden="true"><span class="theme-toggle-knob"></span></span><span data-theme-label>Night</span></button>
+      </div>
+    </header>
+    <main>
+      <section class="section page-hero">
+        <p class="eyebrow">S P A W N</p>
+        <h1>Members command center.</h1>
+        <p class="hero-copy">The profile layer for KriTix supporters: badges, connected platforms, approved uploads, and privacy-safe member identity.</p>
+      </section>
+      <section class="section member-command-grid">
+        <div class="member-command-main">
+          <article class="page-panel member-profile-panel" data-member-profile>
+            <p class="eyebrow">P R O F I L E</p>
+            <h2>Loading</h2>
+            <p>Checking your member profile...</p>
+          </article>
+          <article class="page-panel member-access-panel" data-member-access>
+            <p class="eyebrow">A C C E S S</p>
+            <h2>Checking unlocks</h2>
+          </article>
+        </div>
+        <aside class="member-command-side">
+          <article class="page-panel member-security-panel" data-member-security>
+            <p class="eyebrow">S E C U R I T Y</p>
+            <h2>Loading</h2>
+          </article>
+          <article class="page-panel member-connected-panel" data-member-connected>
+            <p class="eyebrow">C O N N E C T E D</p>
+            <h2>Loading</h2>
+          </article>
+        </aside>
+      </section>
+      <section class="section admin-table-wrap page-panel member-dashboard" data-member-dashboard>
+        <div class="board-header">
+          <div>
+            <p class="eyebrow">H I S T O R Y</p>
+            <h2>Your clip submissions</h2>
+          </div>
+          <a class="button ghost" href="file-share.html">File Share</a>
+        </div>
+        <p data-member-status role="status">Loading upload history...</p>
+        <div class="member-upload-list" data-member-uploads></div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="contact">
+      <div class="footer-contact">
+        <h2>Contact me</h2>
+        <p>so we can create creative projects together</p>
+        <div class="contact-links">
+          <a href="mailto:admin@kritix.co.za">admin@kritix.co.za</a>
+          <span aria-hidden="true">|</span>
+          <a href="tel:0618802467">0618802467</a>
+        </div>
+        <nav class="social-links" aria-label="KriTix social links">
+          <a href="http://www.facebook.com/kritix47/" target="_blank" rel="noopener" aria-label="Facebook">
+            <img class="social-icon" src="assets/social-icons/facebook.svg" alt="">
+          </a>
+          <a href="https://kick.com/kritix" target="_blank" rel="noopener" aria-label="Kick">
+            <img class="social-icon" src="assets/social-icons/kick.svg" alt="">
+          </a>
+          <a href="https://www.youtube.com/@kritix47/" target="_blank" rel="noopener" aria-label="YouTube">
+            <img class="social-icon" src="assets/social-icons/youtube.svg" alt="">
+          </a>
+          <a href="https://discord.gg/PafbQGC7kB" target="_blank" rel="noopener" aria-label="Discord">
+            <img class="social-icon" src="assets/social-icons/discord.svg" alt="">
+          </a>
+          <a href="http://www.tiktok.com/@kritix47/" target="_blank" rel="noopener" aria-label="TikTok">
+            <img class="social-icon" src="assets/social-icons/tiktok.svg" alt="">
+          </a>
+          <a href="http://www.instagram.com/kritix_47/" target="_blank" rel="noopener" aria-label="Instagram">
+            <img class="social-icon" src="assets/social-icons/instagram.svg" alt="">
+          </a>
+          <a href="https://x.com/kritix47" target="_blank" rel="noopener" aria-label="X">
+            <img class="social-icon" src="assets/social-icons/x.svg" alt="">
+          </a>
+          <a href="https://www.twitch.tv/kritix47" target="_blank" rel="noopener" aria-label="Twitch">
+            <img class="social-icon" src="assets/social-icons/twitch.svg" alt="">
+          </a>
+          <a href="https://rumble.com/kritix" target="_blank" rel="noopener" aria-label="Rumble">
+            <img class="social-icon" src="assets/social-icons/rumble.svg" alt="">
+          </a>
+        </nav>
+        <div class="policy-links" aria-label="Policy links">
+          <a href="index.html#safety">Privacy & safety rules</a>
+          <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="cookies.html">Cookies</a><a href="upload-terms.html">Upload Terms</a><a href="affiliate-disclosure.html">Affiliate Disclosure</a>
+          <a href="#privacy-settings" data-open-consent>Privacy settings</a>
+          <a href="build-log.html">Build log</a>
+        </div>
+      </div>
+      <form class="footer-subscribe">
+        <h3>Join my mailing list</h3>
+        <label>
+          <span>Email</span>
+          <input type="email" placeholder="Enter your email here*" aria-label="Email address">
+        </label>
+        <button type="button">Subscribe Now</button>
+        <small>(c) 2035 by Jacques Burger</small>
+      </form>
+      <a class="back-top" href="#home">Back to top</a>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
+
+
+

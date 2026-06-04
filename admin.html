@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>KriTix | Admin</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="control-body">
+    <canvas id="particle-field" aria-hidden="true"></canvas>
+    <div class="scanlines" aria-hidden="true"></div>
+    <header class="site-header" data-header>
+      <a class="brand" href="index.html#home" aria-label="KriTix home">
+        <img class="brand-mark" src="assets/brand/logo/kritix-logo-white.png" data-dark-src="assets/brand/logo/kritix-logo-white.png" data-light-src="assets/brand/logo/kritix-logo-black.png" alt="">
+        <img class="brand-wordmark" src="assets/brand/name/kritix-name-white.png" data-dark-src="assets/brand/name/kritix-name-white.png" data-light-src="assets/brand/name/kritix-name-black.png" alt="KriTix">
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" data-nav-toggle><span></span><span></span><span></span></button>
+      <nav class="site-nav" data-nav>
+        <a href="index.html#home">Home</a>
+        <a href="index.html#gear">Store</a>
+        <a href="index.html#picks">Picks</a>
+        <a href="index.html#blog">Blog</a>
+        <a href="support.html">Support</a>
+        <a href="moderation.html">Moderation</a>
+        <a href="admin.html" class="active">Admin</a>
+      </nav>
+      <div class="header-actions">
+        <a class="account-button" href="index.html#join">Sign In</a>
+        <button class="account-button logout-button" type="button" data-header-logout hidden>Log Out</button>
+        <a class="store-button" href="https://kritix.creator-spring.com" target="_blank" rel="noopener"><span>Spring Store</span><strong aria-hidden="true"></strong></a>
+        <button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false" data-theme-toggle><span class="theme-toggle-track" aria-hidden="true"><span class="theme-toggle-knob"></span></span><span data-theme-label>Night</span></button>
+      </div>
+    </header>
+    <main class="control-main">
+      <section class="section page-hero control-hero">
+        <div>
+          <p class="eyebrow">O W N E R  C O N S O L E</p>
+          <h1>Admin control.</h1>
+          <p class="hero-copy">Members, access, payments, analytics, and audit flow.</p>
+        </div>
+        <div class="control-kpis" aria-label="Admin status">
+          <article><span>Members</span><strong data-admin-kpi-users>--</strong></article>
+          <article><span>Payments</span><strong data-admin-kpi-payments>--</strong></article>
+          <article><span>Audit</span><strong data-admin-kpi-audit>--</strong></article>
+        </div>
+      </section>
+      <section class="section admin-section" data-admin-page>
+        <div class="admin-toolbar page-panel">
+          <div>
+            <h2>View as</h2>
+            <p>Quick visual helper only. Real page access is enforced by login session, tier, and role.</p>
+          </div>
+          <label>
+            <span>Mode</span>
+            <select data-view-as>
+              <option>Actual</option>
+              <option>Public</option>
+              <option>Spawn</option>
+              <option>Loadout</option>
+              <option>Killstreak</option>
+              <option>Prestige</option>
+              <option>Moderator</option>
+              <option>Admin</option>
+              <option>Owner</option>
+            </select>
+          </label>
+          <p data-view-as-status role="status"></p>
+        </div>
+        <nav class="admin-panel-menu page-panel" aria-label="Admin panels">
+          <button class="admin-panel-card is-active" type="button" data-admin-panel-button="platforms">
+            <span>01</span><strong>Growth</strong><small>Platform performance</small>
+          </button>
+          <button class="admin-panel-card" type="button" data-admin-panel-button="members">
+            <span>02</span><strong>Members</strong><small>Tiers and roles</small>
+          </button>
+          <button class="admin-panel-card" type="button" data-admin-panel-button="payments">
+            <span>03</span><strong>Payments</strong><small>Support records</small>
+          </button>
+          <button class="admin-panel-card" type="button" data-admin-panel-button="website">
+            <span>04</span><strong>Website</strong><small>Site signals</small>
+          </button>
+          <button class="admin-panel-card" type="button" data-admin-panel-button="outbox">
+            <span>05</span><strong>Outbox</strong><small>Notifications</small>
+          </button>
+          <button class="admin-panel-card" type="button" data-admin-panel-button="access">
+            <span>06</span><strong>Access</strong><small>Permission map</small>
+          </button>
+          <button class="admin-panel-card" type="button" data-admin-panel-button="settings">
+            <span>07</span><strong>Settings</strong><small>Tracking setup</small>
+          </button>
+          <button class="admin-panel-card" type="button" data-admin-panel-button="launch">
+            <span>08</span><strong>Launch</strong><small>Readiness</small>
+          </button>
+          <button class="admin-panel-card" type="button" data-admin-panel-button="audit">
+            <span>09</span><strong>Audit</strong><small>System history</small>
+          </button>
+        </nav>
+        <details class="admin-table-wrap page-panel admin-foldout admin-panel-inactive" data-admin-panel="members">
+          <summary>
+            <span>
+              <span class="eyebrow">M E M B E R S</span>
+              <strong>Manual control</strong>
+            </span>
+            <span class="foldout-hint">Open panel</span>
+          </summary>
+          <div class="board-header">
+            <div>
+              <p class="eyebrow">M E M B E R S</p>
+              <h2>Manual control</h2>
+            </div>
+            <button class="button ghost" type="button" data-refresh-users>Refresh</button>
+          </div>
+          <p data-admin-status role="status">Loading admin data...</p>
+          <div class="admin-table" data-admin-users></div>
+        </details>
+        <details class="admin-table-wrap page-panel admin-foldout admin-panel-inactive" data-admin-panel="access">
+          <summary>
+            <span>
+              <span class="eyebrow">A C C E S S</span>
+              <strong>Permission map</strong>
+            </span>
+            <span class="foldout-hint">Open panel</span>
+          </summary>
+          <div class="board-header">
+            <div>
+              <p class="eyebrow">A C C E S S</p>
+              <h2>Permission map</h2>
+            </div>
+            <a class="button ghost" href="PERMISSIONS.md" target="_blank" rel="noopener">Open doc</a>
+          </div>
+          <div class="permission-grid">
+            <article>
+              <span>Public</span>
+              <h3>Homepage only</h3>
+              <p>Home, Store, Picks, Clips, Bio, Support, Discord, Blog, safety, footer, signup, and login stay visible.</p>
+            </article>
+            <article>
+              <span>Spawn</span>
+              <h3>Free member</h3>
+              <p>Members page after signup/login. Profile and badge foundation.</p>
+            </article>
+            <article>
+              <span>Loadout</span>
+              <h3>$1 tier</h3>
+              <p>Members, Groups, File Share, and 2 approved uploads per week.</p>
+            </article>
+            <article>
+              <span>Killstreak</span>
+              <h3>$5 tier</h3>
+              <p>Loadout access plus Forum, early codes, and 5 approved uploads per week.</p>
+            </article>
+            <article>
+              <span>Prestige</span>
+              <h3>$10 tier</h3>
+              <p>All member tier pages, priority access, support total, and 10 approved uploads per week.</p>
+            </article>
+            <article>
+              <span>Moderator</span>
+              <h3>Content only</h3>
+              <p>Can manage upload/comment status. Cannot change tiers, roles, payments, or owner settings.</p>
+            </article>
+            <article>
+              <span>Admin</span>
+              <h3>User control</h3>
+              <p>Can manage users, tiers, and roles except protected owner downgrade.</p>
+            </article>
+            <article>
+              <span>Owner</span>
+              <h3>Protected</h3>
+              <p>Your email is forced back to owner and cannot be downgraded through the admin API.</p>
+            </article>
+          </div>
+        </details>
+        <details class="admin-table-wrap page-panel admin-foldout admin-panel-inactive" data-admin-panel="payments">
+          <summary>
+            <span>
+              <span class="eyebrow">P A Y M E N T S</span>
+              <strong>Manual support records</strong>
+            </span>
+            <span class="foldout-hint">Open panel</span>
+          </summary>
+          <div class="board-header">
+            <div>
+              <p class="eyebrow">P A Y M E N T S</p>
+              <h2>Manual support records</h2>
+            </div>
+            <button class="button ghost" type="button" data-refresh-payments>Refresh</button>
+          </div>
+          <form class="admin-payment-form" data-payment-form>
+            <label>
+              <span>Member</span>
+              <select name="userId" data-payment-user></select>
+            </label>
+            <label>
+              <span>Provider</span>
+              <select name="provider">
+                <option>PayPal</option>
+                <option>StreamLabs</option>
+                <option>Manual</option>
+              </select>
+            </label>
+            <label>
+              <span>Amount</span>
+              <input name="amount" type="number" min="0" step="0.01" placeholder="0.00">
+            </label>
+            <label>
+              <span>Tier</span>
+              <select name="tier">
+                <option value="">No tier change</option>
+                <option>Spawn</option>
+                <option>Loadout</option>
+                <option>Killstreak</option>
+                <option>Prestige</option>
+              </select>
+            </label>
+            <label>
+              <span>Status</span>
+              <select name="status">
+                <option value="confirmed">Confirmed</option>
+                <option value="pending_manual_review">Pending review</option>
+                <option value="rejected">Rejected</option>
+                <option value="refunded">Refunded</option>
+              </select>
+            </label>
+            <label>
+              <span>Reference</span>
+              <input name="reference" type="text" placeholder="Gamertag + tier/product">
+            </label>
+            <button class="button primary" type="submit">Save payment</button>
+          </form>
+          <p data-payment-status role="status">Loading payment records...</p>
+          <div class="admin-table compact-list" data-payment-list></div>
+        </details>
+        <details class="admin-table-wrap page-panel admin-foldout admin-panel-inactive" data-admin-panel="outbox">
+          <summary>
+            <span>
+              <span class="eyebrow">O U T B O X</span>
+              <strong>Notification queue</strong>
+            </span>
+            <span class="foldout-hint">Open panel</span>
+          </summary>
+          <div class="board-header">
+            <div>
+              <p class="eyebrow">O U T B O X</p>
+              <h2>Notification queue</h2>
+            </div>
+            <button class="button ghost" type="button" data-refresh-notifications>Refresh</button>
+          </div>
+          <p data-notification-status role="status">Loading notifications...</p>
+          <div class="audit-list" data-notification-list></div>
+        </details>
+        <details class="admin-table-wrap page-panel admin-foldout admin-panel-inactive" data-admin-panel="website" data-owner-analytics-section hidden>
+          <summary>
+            <span>
+              <span class="eyebrow">W E B S I T E</span>
+              <strong>Website signals</strong>
+            </span>
+            <span class="foldout-hint">Open panel</span>
+          </summary>
+          <div class="board-header">
+            <div>
+              <p class="eyebrow">O W N E R  A N A L Y T I C S</p>
+              <h2>Website signals</h2>
+            </div>
+            <button class="button ghost" type="button" data-refresh-analytics>Refresh</button>
+          </div>
+          <p data-analytics-status role="status">Owner-only analytics are loading...</p>
+          <div class="analytics-summary-grid" data-analytics-summary></div>
+          <div class="analytics-columns">
+            <div>
+              <h3>Top pages</h3>
+              <div class="compact-list" data-analytics-pages></div>
+            </div>
+            <div>
+              <h3>Top clicks</h3>
+              <div class="compact-list" data-analytics-targets></div>
+            </div>
+          </div>
+          <div>
+            <h3>Recent events</h3>
+            <div class="audit-list" data-analytics-recent></div>
+          </div>
+        </details>
+        <details class="admin-table-wrap page-panel admin-foldout admin-panel-inactive" data-admin-panel="settings" data-owner-settings-section hidden>
+          <summary>
+            <span>
+              <span class="eyebrow">S E T T I N G S</span>
+              <strong>Tracking and monetization</strong>
+            </span>
+            <span class="foldout-hint">Open panel</span>
+          </summary>
+          <div class="board-header">
+            <div>
+              <p class="eyebrow">O W N E R  S E T T I N G S</p>
+              <h2>Tracking and monetization</h2>
+            </div>
+          </div>
+          <p class="settings-note">These settings prepare production tracking and ads. Third-party scripts stay off until consent and launch setup are ready.</p>
+          <form class="owner-settings-form" data-owner-settings-form>
+            <label class="check-row">
+              <input name="analyticsEnabled" type="checkbox">
+              <span>Allow first-party website analytics after visitor consent</span>
+            </label>
+            <label class="check-row">
+              <input name="googleAnalyticsEnabled" type="checkbox">
+              <span>Enable Google Analytics later when GA4 ID and consent are ready</span>
+            </label>
+            <label>
+              <span>GA4 Measurement ID</span>
+              <input name="ga4MeasurementId" type="text" placeholder="G-XXXXXXXXXX">
+            </label>
+            <label>
+              <span>Search Console status</span>
+              <input name="searchConsoleStatus" type="text" placeholder="Not connected">
+            </label>
+            <label class="check-row">
+              <input name="adsEnabled" type="checkbox">
+              <span>Enable ad slots later after policies and consent are ready</span>
+            </label>
+            <label>
+              <span>AdSense Publisher ID</span>
+              <input name="adsensePublisherId" type="text" placeholder="ca-pub-...">
+            </label>
+            <label class="check-row">
+              <input name="affiliateDisclosureEnabled" type="checkbox">
+              <span>Show affiliate disclosure labels on creator picks</span>
+            </label>
+            <button class="button primary" type="submit">Save owner settings</button>
+          </form>
+          <p data-owner-settings-status role="status">Owner settings are loading...</p>
+        </details>
+        <details class="admin-table-wrap page-panel admin-foldout admin-panel-inactive" data-admin-panel="launch">
+          <summary>
+            <span>
+              <span class="eyebrow">L A U N C H</span>
+              <strong>Readiness checklist</strong>
+            </span>
+            <span class="foldout-hint">Open panel</span>
+          </summary>
+          <div class="board-header">
+            <div>
+              <p class="eyebrow">P R O D U C T I O N</p>
+              <h2>Launch checklist</h2>
+            </div>
+            <button class="button ghost" type="button" data-refresh-launch-checklist>Refresh</button>
+          </div>
+          <p class="settings-note">This is the private admin view for what still needs attention before a wider public launch.</p>
+          <p data-launch-checklist-status role="status">Launch checks are loading...</p>
+          <div class="launch-checklist" data-launch-checklist></div>
+        </details>
+        <details class="admin-table-wrap page-panel admin-foldout platform-foldout" data-admin-panel="platforms" data-owner-social-section open hidden>
+          <summary>
+            <span>
+              <span class="eyebrow">P L A T F O R M S</span>
+              <strong>Growth dashboard</strong>
+            </span>
+            <span class="foldout-hint">Open panel</span>
+          </summary>
+          <div class="board-header">
+            <div>
+              <p class="eyebrow">O W N E R  P L A T F O R M S</p>
+              <h2>Platform analytics</h2>
+            </div>
+            <button class="button ghost" type="button" data-refresh-social-stats>Refresh</button>
+          </div>
+          <p class="settings-note">Manual social stats for now. API status can be marked per platform until full integrations are built later.</p>
+          <p data-owner-social-status role="status">Owner platform stats are loading...</p>
+          <div class="growth-dashboard" data-social-growth-dashboard></div>
+          <div class="analytics-summary-grid social-summary-grid" data-social-summary></div>
+          <details class="admin-inner-foldout">
+            <summary>Add or update a platform stat</summary>
+            <form class="owner-social-form" data-owner-social-form>
+              <label>
+                <span>Platform</span>
+                <select name="platform" required>
+                  <option value="YouTube">YouTube</option>
+                  <option value="TikTok">TikTok</option>
+                  <option value="Facebook">Facebook</option>
+                  <option value="Instagram">Instagram</option>
+                  <option value="X">X</option>
+                  <option value="Twitch">Twitch</option>
+                  <option value="Kick">Kick</option>
+                  <option value="Rumble">Rumble</option>
+                  <option value="Discord">Discord</option>
+                  <option value="Website">Website</option>
+                </select>
+              </label>
+              <label>
+                <span>Mode</span>
+                <select name="mode">
+                  <option value="manual">Manual</option>
+                  <option value="api_pending">API pending</option>
+                  <option value="connected">Connected</option>
+                  <option value="disabled">Disabled</option>
+                </select>
+              </label>
+              <label>
+                <span>Followers / subs</span>
+                <input name="followers" type="number" min="0" step="1" value="0">
+              </label>
+              <label>
+                <span>Views</span>
+                <input name="views" type="number" min="0" step="1" value="0">
+              </label>
+              <label>
+                <span>Engagements</span>
+                <input name="engagements" type="number" min="0" step="1" value="0">
+              </label>
+              <label>
+                <span>Watch time</span>
+                <input name="watchTime" type="text" placeholder="Example: 18h 42m">
+              </label>
+              <label>
+                <span>Best post URL</span>
+                <input name="bestUrl" type="url" placeholder="https://">
+              </label>
+              <label>
+                <span>Date recorded</span>
+                <input name="recordedAt" type="date">
+              </label>
+              <label class="wide">
+                <span>Notes</span>
+                <input name="notes" type="text" placeholder="Short campaign note, clip, or platform context">
+              </label>
+              <button class="button primary" type="submit">Save platform stat</button>
+            </form>
+          </details>
+          <details class="admin-inner-foldout">
+            <summary>All saved platform records</summary>
+            <div class="audit-list" data-social-records></div>
+          </details>
+        </details>
+        <details class="admin-table-wrap page-panel admin-foldout admin-panel-inactive" data-admin-panel="audit">
+          <summary>
+            <span>
+              <span class="eyebrow">A U D I T</span>
+              <strong>Audit log</strong>
+            </span>
+            <span class="foldout-hint">Open panel</span>
+          </summary>
+          <div class="board-header">
+            <div>
+              <p class="eyebrow">A U D I T</p>
+              <h2>Audit log</h2>
+            </div>
+            <button class="button ghost" type="button" data-refresh-audit>Refresh</button>
+          </div>
+          <p data-audit-status role="status">Loading audit logs...</p>
+          <div class="audit-list" data-audit-logs></div>
+        </details>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>

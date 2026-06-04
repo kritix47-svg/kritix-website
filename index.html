@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="KriTix gaming hub, merch store, Discord, clips, community forum, members area, file share, and blog.">
+    <title>KriTix | Gaming Hub</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <canvas id="particle-field" aria-hidden="true"></canvas>
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <header class="site-header" data-header>
+      <a class="brand" href="#home" aria-label="KriTix home">
+        <img class="brand-mark" src="assets/brand/logo/kritix-logo-white.png" data-dark-src="assets/brand/logo/kritix-logo-white.png" data-light-src="assets/brand/logo/kritix-logo-black.png" alt="">
+        <img class="brand-wordmark" src="assets/brand/name/kritix-name-white.png" data-dark-src="assets/brand/name/kritix-name-white.png" data-light-src="assets/brand/name/kritix-name-black.png" alt="KriTix">
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" data-nav-toggle>
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="site-nav" data-nav>
+        <a href="#home">Home</a>
+        <a href="#gear">Store</a>
+        <a href="#picks">Picks</a>
+        <a href="#blog">Blog</a>
+        <a href="support.html">Support</a>
+        <a href="moderation.html">Moderation</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+      <div class="header-actions">
+        <a class="account-button" href="#join">Sign In</a>
+        <button class="account-button logout-button" type="button" data-header-logout hidden>Log Out</button>
+        <a class="store-button" href="https://kritix.creator-spring.com" target="_blank" rel="noopener" aria-label="Open KriTix Creator Spring store">
+          <span>Spring Store</span>
+          <strong aria-hidden="true"></strong>
+        </a>
+        <button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false" data-theme-toggle>
+          <span class="theme-toggle-track" aria-hidden="true">
+            <span class="theme-toggle-knob"></span>
+          </span>
+          <span data-theme-label>Night</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero section" id="home">
+        <div class="hero-media" aria-hidden="true">
+          <img src="assets/brand/logo/kritix-logo-white.png" data-dark-src="assets/brand/logo/kritix-logo-white.png" data-light-src="assets/brand/logo/kritix-logo-black.png" alt="">
+        </div>
+        <div class="hero-layout reveal">
+          <div class="hero-brand-block">
+            <p class="eyebrow">Kritix.gg ready</p>
+            <img class="hero-lockup" src="assets/brand/lockup/kritix-logo-name-white.png" data-dark-src="assets/brand/lockup/kritix-logo-name-white.png" data-light-src="assets/brand/lockup/kritix-logo-name-black.png" alt="KriTix">
+          </div>
+          <div class="hero-main">
+            <div class="hero-content">
+              <h1>Gaming,<br>clips, merch,<br>community hub.</h1>
+              <p class="hero-copy">A darker KriTix home for gaming clips, Discord, community posts, private setup previews, and future merch drops.</p>
+              <div class="hero-actions">
+                <a class="button primary" href="#clips">Watch Clips</a>
+                <a class="button ghost" href="#discord">Join Discord</a>
+              </div>
+              <div class="signal-row" aria-label="Site highlights">
+                <span><strong>8</strong> Core sections</span>
+                <span><strong>Clips</strong> Video ready</span>
+                <span><strong>Live</strong> Motion UI</span>
+              </div>
+              <div class="hero-status-strip" aria-label="KriTix live status">
+                <a href="#clips">
+                  <small>Latest clip</small>
+                  <strong>Arma heli chaos</strong>
+                </a>
+                <a href="#discord">
+                  <small>Discord</small>
+                  <strong>Community online</strong>
+                </a>
+                <a href="support.html">
+                  <small>Support</small>
+                  <strong>Spawn to Prestige</strong>
+                </a>
+              </div>
+            </div>
+            <aside class="hero-panel" aria-label="KriTix status">
+              <div class="panel-top">
+                <span>System Status</span>
+                <i></i>
+              </div>
+              <div class="status-grid">
+                <div><span>Community</span><strong>Online</strong></div>
+                <div><span>Discord</span><strong>Online</strong></div>
+                <div><span>Merch Drops</span><strong>Planned</strong></div>
+                <div><span>File Share</span><strong>Open</strong></div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="marquee game-marquee" id="games" aria-label="Featured games">
+        <div class="game-logo-track">
+          <div class="game-logo-set">
+            <span class="game-logo arma" aria-label="Arma 3"><img src="assets/game-logos/arma-3.svg" alt="Arma 3 logo"></span>
+            <span class="game-logo pubg" aria-label="PlayerUnknown's Battlegrounds"><img src="assets/game-logos/playerunknowns-battlegrounds.png" alt="PlayerUnknown's Battlegrounds logo"></span>
+            <span class="game-logo battlefield" aria-label="Battlefield 6"><img src="assets/game-logos/battlefield-6.svg" alt="Battlefield 6 logo"></span>
+            <span class="game-logo warzone" aria-label="Call of Duty Warzone 2.0"><img src="assets/game-logos/warzone-2.png" alt="Call of Duty Warzone 2.0 logo"></span>
+            <span class="game-logo csgo" aria-label="Counter-Strike: Global Offensive"><img src="assets/game-logos/csgo.svg" alt="Counter-Strike: Global Offensive logo"></span>
+            <span class="game-logo apex" aria-label="Apex Legends"><img src="assets/game-logos/apex-legends.svg" alt="Apex Legends logo"></span>
+            <span class="game-logo blackops" aria-label="Call of Duty Black Ops 2"><img src="assets/game-logos/black-ops-2.svg" alt="Call of Duty Black Ops 2 logo"></span>
+            <span class="game-logo assetto" aria-label="Assetto Corsa"><img src="assets/game-logos/assetto-corsa.svg" alt="Assetto Corsa logo"></span>
+            <span class="game-logo nfs" aria-label="Need for Speed Most Wanted 2005"><img src="assets/game-logos/nfs-most-wanted.png" alt="Need for Speed Most Wanted 2005 logo"></span>
+          </div>
+          <div class="game-logo-set" aria-hidden="true">
+            <span class="game-logo arma"><img src="assets/game-logos/arma-3.svg" alt=""></span>
+            <span class="game-logo pubg"><img src="assets/game-logos/playerunknowns-battlegrounds.png" alt=""></span>
+            <span class="game-logo battlefield"><img src="assets/game-logos/battlefield-6.svg" alt=""></span>
+            <span class="game-logo warzone"><img src="assets/game-logos/warzone-2.png" alt=""></span>
+            <span class="game-logo csgo"><img src="assets/game-logos/csgo.svg" alt=""></span>
+            <span class="game-logo apex"><img src="assets/game-logos/apex-legends.svg" alt=""></span>
+            <span class="game-logo blackops"><img src="assets/game-logos/black-ops-2.svg" alt=""></span>
+            <span class="game-logo assetto"><img src="assets/game-logos/assetto-corsa.svg" alt=""></span>
+            <span class="game-logo nfs"><img src="assets/game-logos/nfs-most-wanted.png" alt=""></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section gear-section" id="gear">
+        <div class="section-heading reveal">
+          <p class="eyebrow">S T O R E</p>
+          <h2>Merch Store</h2>
+          <p>Browse KriTix merch from Creator Spring. Each item opens the matching Spring product page where checkout and payment are already handled.</p>
+        </div>
+        <div class="store-toolbar reveal">
+          <div class="tabs" role="tablist" aria-label="Store filters">
+            <button class="active" type="button" data-filter="all">All</button>
+            <button type="button" data-filter="apparel">Apparel</button>
+            <button type="button" data-filter="accessories">Accessories</button>
+            <button type="button" data-filter="drinkware">Drinkware</button>
+          </div>
+          <label class="search-field">
+            <span>Search</span>
+            <input type="search" placeholder="Find merch" data-store-search>
+          </label>
+        </div>
+        <div class="product-grid" data-product-grid></div>
+      </section>
+
+      <section class="section affiliate-section" id="picks">
+        <div class="section-heading reveal">
+          <p class="eyebrow">P I C K S</p>
+          <h2>Creator Picks</h2>
+          <p>Recommended gaming, PC hardware, streaming equipment, and channel tools can live here later. KriTix merch stays separate so official products and partner links are easy to understand.</p>
+        </div>
+        <div class="affiliate-grid" data-affiliate-grid></div>
+      </section>
+
+      <section class="section clips-section" id="clips">
+        <div class="section-heading reveal">
+          <p class="eyebrow">C L I P S</p>
+          <h2>Latest plays and reactions.</h2>
+          <p>A sharper wall of KriTix moments across Arma, PUBG, Warzone, and the wider FPS grind. Clips can play as previews where embeds are allowed, with direct links always available.</p>
+        </div>
+        <div class="clip-grid" data-clip-grid></div>
+        <div class="section-heading community-upload-heading reveal">
+          <p class="eyebrow">C O M M U N I T Y</p>
+          <h2>Community uploads.</h2>
+          <p>Approved member clips stay here for 14 days. The first card is the community favourite by member likes.</p>
+        </div>
+        <div class="clip-grid community-clip-grid" data-community-clip-grid></div>
+        <div class="upload-rules community-submit-panel reveal">
+          <div>
+            <strong>Want to submit a clip?</strong>
+            <span>Clip submissions are member-only. Sign in and use File Share to submit a public video URL for moderation.</span>
+          </div>
+          <div class="community-submit-actions">
+            <a class="button primary" href="file-share.html">Go to File Share</a>
+            <a class="button ghost" href="#join">Sign in / Join</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section split" id="bio">
+        <div class="image-frame reveal">
+          <video class="bio-video" src="assets/kritix-bio-video.mp4" controls playsinline loop preload="metadata" data-bio-video aria-label="KriTix bio video"></video>
+        </div>
+        <div class="copy-block reveal">
+          <p class="eyebrow">B I O</p>
+          <h2>The player behind KriTix.</h2>
+          <p>KriTix is an Afrikaans and English gaming creator built around tactical shooters, competitive moments, racing, PC passion, and reactions that do not feel copied from anyone else. The channel moves between calm squad calls, chaotic pushes, sniper plays, racing focus, and creator-mode grind depending on the mood of the night.</p>
+          <p class="bio-note">Gaming started in 2009, got more serious around 2016, and streaming began in 2019 on and off. Now the goal is to build KriTix into a proper long-term home for clips, streams, Discord, community uploads, and future supporters.</p>
+          <div class="bio-stats">
+            <span><strong>Games</strong> Arma, PUBG, Warzone, Battlefield, GTA</span>
+            <span><strong>Style</strong> Tactical, funny, competitive, creator</span>
+            <span><strong>Focus</strong> YouTube Shorts, TikTok Live, community</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section support-section" id="support">
+        <div class="section-heading reveal">
+          <p class="eyebrow">S U P P O R T</p>
+          <h2>KriTix access tiers.</h2>
+          <p>Discord and the website use the same access ladder. The homepage stays open, while member features unlock through Spawn, Loadout, Killstreak, and Prestige access.</p>
+        </div>
+        <div class="support-profile-preview reveal">
+          <div>
+            <span>Profile badge preview</span>
+            <strong>Spawn + connected platform badges appear at the top of member profiles.</strong>
+          </div>
+          <div class="profile-badges" aria-label="Example member badges">
+            <span>Spawn</span>
+            <span>Discord linked</span>
+            <span>YouTube member</span>
+            <span>TikTok sub</span>
+            <span>Support total</span>
+          </div>
+        </div>
+        <div class="support-grid">
+          <article class="support-card reveal">
+            <img class="tier-card-badge" src="assets/badges/spawn.png" alt="" loading="lazy">
+            <span class="tier-price">Free</span>
+            <h3>Spawn</h3>
+            <p>Signup/login access, email verification, member profile, Spawn badge, and optional Discord details for role assignment.</p>
+            <a class="tier-action ghost" href="#join">Join free</a>
+          </article>
+          <article class="support-card reveal">
+            <img class="tier-card-badge" src="assets/badges/loadout.png" alt="" loading="lazy">
+            <span class="tier-price">$1</span>
+            <h3>Loadout</h3>
+            <p>Everything in Spawn, Groups access, Loadout badge, Discord role, reactions, votes, comments, and 2 approved uploads per week.</p>
+            <button type="button" class="tier-action" data-open-support data-tier="Loadout" data-price="$1/month">Unlock Loadout</button>
+          </article>
+          <article class="support-card reveal">
+            <img class="tier-card-badge" src="assets/badges/killstreak.png" alt="" loading="lazy">
+            <span class="tier-price">$5</span>
+            <h3>Killstreak</h3>
+            <p>Everything in Loadout, Forum access, early discount codes, Killstreak badge, Discord role, and 5 approved uploads per week.</p>
+            <button type="button" class="tier-action" data-open-support data-tier="Killstreak" data-price="$5/month">Unlock Killstreak</button>
+          </article>
+          <article class="support-card reveal">
+            <img class="tier-card-badge" src="assets/badges/prestige.png" alt="" loading="lazy">
+            <span class="tier-price">$10</span>
+            <h3>Prestige</h3>
+            <p>Everything in Killstreak, all locked tabs, support total in profile, Prestige badge, Discord role, and 10 approved uploads per week.</p>
+            <button type="button" class="tier-action" data-open-support data-tier="Prestige" data-price="$10/month">Unlock Prestige</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="section discord-section" id="discord">
+        <div class="discord-copy reveal">
+          <p class="eyebrow">D I S C O R D</p>
+          <h2>Community online</h2>
+          <p>Join the KriTix Discord for updates, clip sharing, community chat, and game nights.</p>
+          <a class="button primary" href="https://discord.gg/PafbQGC7kB" target="_blank" rel="noopener" data-discord-link>Join Discord</a>
+        </div>
+        <div class="discord-widget reveal" data-discord-widget>
+          <div class="panel-top">
+            <span>Discord Status</span>
+            <i></i>
+          </div>
+          <div class="discord-live-card" data-discord-panel>
+            <div class="discord-live-head">
+              <div>
+                <span>KriTix Discord</span>
+                <strong data-discord-online>Loading members</strong>
+              </div>
+              <a href="https://discord.gg/PafbQGC7kB" target="_blank" rel="noopener">Join</a>
+            </div>
+            <div class="discord-member-list" data-discord-members>
+              <p>Loading Discord status...</p>
+            </div>
+            <div class="discord-live-foot">
+              <span>Hangout with people who get it</span>
+              <a href="https://discord.gg/PafbQGC7kB" target="_blank" rel="noopener">Join Discord</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section feature-grid-section" id="groups">
+        <div class="section-heading reveal">
+          <p class="eyebrow">A C C E S S</p>
+          <h2>Locked community areas.</h2>
+          <p>These previews stay visible on the homepage, while the top navigation now opens dedicated pages for each community area. Access still depends on the tier shown on each card.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card access-card reveal" id="members">
+            <span class="card-code">01</span>
+            <img class="access-card-badge" src="assets/badges/spawn.png" alt="" loading="lazy">
+            <small class="access-tier spawn">Spawn</small>
+            <h3>Members</h3>
+            <p>Create a profile, verify email, add Discord details, and show the Spawn badge beside your website name.</p>
+            <a class="access-button unlocked" href="#join">Join free</a>
+          </article>
+          <article class="feature-card access-card locked reveal">
+            <span class="card-code">02</span>
+            <img class="access-card-badge" src="assets/badges/loadout.png" alt="" loading="lazy">
+            <small class="access-tier loadout">Loadout</small>
+            <h3>Groups</h3>
+            <p>Create squads, event teams, private channels, votes, reactions, comments, and community spaces.</p>
+            <button type="button" class="access-button" data-open-support data-tier="Loadout" data-price="$1/month">Access locked. Get Loadout to enter.</button>
+          </article>
+          <article class="feature-card access-card locked reveal" id="files">
+            <span class="card-code">03</span>
+            <img class="access-card-badge" src="assets/badges/loadout.png" alt="" loading="lazy">
+            <small class="access-tier loadout">Loadout</small>
+            <h3>File Share</h3>
+            <p>Upload up to 2 approved clips per week. Minimum 1080p, max 1GB, reviewed before anything goes live.</p>
+            <button type="button" class="access-button" data-open-support data-tier="Loadout" data-price="$1/month">Access locked. Get Loadout to enter.</button>
+          </article>
+          <article class="feature-card access-card locked reveal" id="forum">
+            <span class="card-code">04</span>
+            <img class="access-card-badge" src="assets/badges/killstreak.png" alt="" loading="lazy">
+            <small class="access-tier killstreak">Killstreak</small>
+            <h3>Forum</h3>
+            <p>Announcements, match talk, clip feedback, early discount codes, and stronger community access.</p>
+            <button type="button" class="access-button" data-open-support data-tier="Killstreak" data-price="$5/month">Access locked. Get Killstreak to enter.</button>
+          </article>
+          <article class="feature-card access-card locked reveal" id="discounts">
+            <span class="card-code">05</span>
+            <img class="access-card-badge" src="assets/badges/killstreak.png" alt="" loading="lazy">
+            <small class="access-tier killstreak">Killstreak</small>
+            <h3>Discounts</h3>
+            <p>Early merch codes, partner codes when available, and private drops before they hit the public site.</p>
+            <button type="button" class="access-button" data-open-support data-tier="Killstreak" data-price="$5/month">Access locked. Get Killstreak to enter.</button>
+          </article>
+          <article class="feature-card access-card locked reveal" id="prestige">
+            <span class="card-code">06</span>
+            <img class="access-card-badge" src="assets/badges/prestige.png" alt="" loading="lazy">
+            <small class="access-tier prestige">Prestige</small>
+            <h3>Prestige Profile</h3>
+            <p>All tabs, 10 approved uploads per week, priority access, and total support tracked inside the member profile.</p>
+            <button type="button" class="access-button" data-open-support data-tier="Prestige" data-price="$10/month">Access locked. Get Prestige to enter.</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="section safety-section" id="safety">
+        <div class="section-heading reveal">
+          <p class="eyebrow">R U L E S</p>
+          <h2>Privacy, consent, and community safety.</h2>
+          <p>The KriTix hub is built as a public creator site with private member areas. These rules keep uploads, comments, member profiles, and supporter access clean before the full backend is connected.</p>
+        </div>
+        <div class="safety-grid">
+          <article class="safety-card reveal">
+            <span>01</span>
+            <h3>Public vs private</h3>
+            <p>Home, Store, Clips, Bio, Discord, Blog, and safety rules stay public. Member pages, Groups, File Share, Forums, Discounts, and Prestige profile features unlock by tier.</p>
+          </article>
+          <article class="safety-card reveal">
+            <span>02</span>
+            <h3>Consent first</h3>
+            <p>Uploads need website display consent. Social reposting is separate, optional consent, so a member can share to the site without giving permission for wider reposts.</p>
+          </article>
+          <article class="safety-card reveal">
+            <span>03</span>
+            <h3>Comment filter</h3>
+            <p>Comments, reactions, and votes are not manually approved. Slurs, racist terms, threats, and abusive vulgar harassment are blocked. Casual swearing is allowed.</p>
+          </article>
+          <article class="safety-card reveal">
+            <span>04</span>
+            <h3>Account security</h3>
+            <p>Member access is designed for email verification, strong passwords, optional Discord ID, hidden email/phone details, rate limits, and optional 2FA later.</p>
+          </article>
+          <article class="safety-card reveal">
+            <span>05</span>
+            <h3>Notify + market</h3>
+            <p>Likes, comments, shares, upload requests, new members, and tier purchases should notify KriTix at admin@kritix.co.za. Marketing emails stay optional, unsubscribe-ready, and member data is never sold.</p>
+          </article>
+          <article class="safety-card reveal">
+            <span>06</span>
+            <h3>Data control</h3>
+            <p>Only collect what the site needs. Members should be able to request account deletion, profile removal, clip removal, and a copy of the data linked to their account.</p>
+          </article>
+          <article class="safety-card reveal">
+            <span>07</span>
+            <h3>Profile privacy</h3>
+            <p>Public profiles show gamertag, tier badges, connected platform badges, and approved public content only. Email, phone number, payment details, and private notes stay hidden.</p>
+          </article>
+          <article class="safety-card reveal">
+            <span>08</span>
+            <h3>Payments</h3>
+            <p>PayPal and StreamLabs are temporary support paths. The website should not store card details. Tier access is assigned after payment proof or webhook confirmation.</p>
+          </article>
+          <article class="safety-card reveal">
+            <span>09</span>
+            <h3>Copyright</h3>
+            <p>Members must own or have permission for uploaded clips. KriTix can remove clips on request, copyright issue, privacy issue, or community safety issue.</p>
+          </article>
+          <article class="safety-card reveal">
+            <span>10</span>
+            <h3>Admin security</h3>
+            <p>Admin tools should use strong login, 2FA, role-based access, audit logs, backups, and private admin-only moderation notes before the member platform goes live.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section forum-board">
+        <div class="board-header reveal">
+          <div>
+            <p class="eyebrow">F O R U M</p>
+            <h2>Latest threads</h2>
+          </div>
+          <button class="button ghost" type="button" data-open-support data-tier="Killstreak" data-price="$5/month">Access locked. Get Killstreak to enter.</button>
+        </div>
+        <div class="thread-list" data-thread-list></div>
+      </section>
+
+      <section class="section blog-section" id="blog">
+        <div class="section-heading reveal">
+          <p class="eyebrow">B L O G</p>
+          <h2>News feed</h2>
+        </div>
+        <div class="blog-grid">
+          <article class="blog-card reveal">
+            <span>Build log</span>
+            <h3>Private setup preview</h3>
+            <p>Showcase the gaming setup as a personal behind-the-scenes preview, not a product listing.</p>
+          </article>
+          <article class="blog-card reveal">
+            <span>Drop</span>
+            <h3>Merch store opening</h3>
+            <p>Use the Spring storefront for KriTix apparel, accessories, drinkware, and stickers.</p>
+          </article>
+          <article class="blog-card reveal">
+            <span>Community</span>
+            <h3>Groups and forum ready</h3>
+            <p>The site keeps the community features from Wix and presents them in a faster gaming layout.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section join-section" id="join">
+        <div class="join-panel reveal">
+          <p class="eyebrow">M E M B E R S</p>
+          <h2>Create free Spawn account</h2>
+          <form class="join-form" data-join-form>
+            <label>
+              <span>Gamertag</span>
+              <input name="gamertag" type="text" placeholder="Your handle" required>
+            </label>
+            <label>
+              <span>Email</span>
+              <input name="email" type="email" placeholder="you@example.com" required>
+            </label>
+            <label>
+              <span>Password</span>
+              <input name="password" type="password" placeholder="Minimum 8 characters" minlength="8" autocomplete="new-password" required>
+            </label>
+            <label>
+              <span>Discord</span>
+              <input name="discord" type="text" placeholder="Discord username or ID">
+            </label>
+            <label>
+              <span>Already support on</span>
+              <select name="supportPlatform">
+                <option value="">Select platform</option>
+                <option>YouTube</option>
+                <option>TikTok</option>
+                <option>Twitch</option>
+                <option>Kick</option>
+                <option>PayPal</option>
+                <option>StreamLabs</option>
+                <option>Discord</option>
+              </select>
+            </label>
+            <label class="check-row">
+              <input name="rulesConsent" type="checkbox" required>
+              <span>I agree to the KriTix account rules, upload rules, and required service emails.</span>
+            </label>
+            <label class="check-row">
+              <input name="marketingConsent" type="checkbox">
+              <span>Send me KriTix updates, drops, offers, and marketing emails.</span>
+            </label>
+            <button class="button primary" type="submit">Request Access</button>
+            <p data-form-status role="status"></p>
+          </form>
+        </div>
+        <div class="domain-card reveal">
+          <p class="eyebrow">L O G I N</p>
+          <h2>Member access</h2>
+          <form class="join-form" data-login-form>
+            <label>
+              <span>Email</span>
+              <input name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+            </label>
+            <label>
+              <span>Password</span>
+              <input name="password" type="password" placeholder="Your password" autocomplete="current-password" required>
+            </label>
+            <button class="button primary" type="submit">Log In</button>
+            <button class="button ghost" type="button" data-logout-button>Log Out</button>
+            <p data-auth-status role="status"></p>
+          </form>
+          <div class="account-tools">
+            <button class="button ghost" type="button" data-request-verification>Send verification</button>
+            <button class="button ghost" type="button" data-request-reset>Password reset</button>
+            <button class="button ghost" type="button" data-toggle-2fa>Toggle 2FA</button>
+            <form class="join-form token-form" data-token-form>
+              <label>
+                <span>Token</span>
+                <input name="token" type="text" placeholder="Email/reset/2FA token">
+              </label>
+              <label>
+                <span>New password</span>
+                <input name="password" type="password" placeholder="Only for reset">
+              </label>
+              <button class="button primary" type="button" data-verify-token>Email verify</button>
+              <button class="button ghost" type="button" data-reset-token>Reset password</button>
+              <button class="button ghost" type="button" data-2fa-token>Complete 2FA</button>
+              <p data-token-status role="status"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="contact">
+      <div class="footer-contact">
+        <h2>Contact me</h2>
+        <p>so we can create creative projects together</p>
+        <div class="contact-links">
+          <a href="mailto:admin@kritix.co.za">admin@kritix.co.za</a>
+          <span aria-hidden="true">|</span>
+          <a href="tel:0618802467">0618802467</a>
+        </div>
+        <nav class="social-links" aria-label="KriTix social links">
+          <a href="http://www.facebook.com/kritix47/" target="_blank" rel="noopener" aria-label="Facebook">
+            <img class="social-icon" src="assets/social-icons/facebook.svg" alt="">
+          </a>
+          <a href="https://kick.com/kritix" target="_blank" rel="noopener" aria-label="Kick">
+            <img class="social-icon" src="assets/social-icons/kick.svg" alt="">
+          </a>
+          <a href="https://www.youtube.com/@kritix47/" target="_blank" rel="noopener" aria-label="YouTube">
+            <img class="social-icon" src="assets/social-icons/youtube.svg" alt="">
+          </a>
+          <a href="https://discord.gg/PafbQGC7kB" target="_blank" rel="noopener" aria-label="Discord">
+            <img class="social-icon" src="assets/social-icons/discord.svg" alt="">
+          </a>
+          <a href="http://www.tiktok.com/@kritix47/" target="_blank" rel="noopener" aria-label="TikTok">
+            <img class="social-icon" src="assets/social-icons/tiktok.svg" alt="">
+          </a>
+          <a href="http://www.instagram.com/kritix_47/" target="_blank" rel="noopener" aria-label="Instagram">
+            <img class="social-icon" src="assets/social-icons/instagram.svg" alt="">
+          </a>
+          <a href="https://x.com/kritix47" target="_blank" rel="noopener" aria-label="X">
+            <img class="social-icon" src="assets/social-icons/x.svg" alt="">
+          </a>
+          <a href="https://www.twitch.tv/kritix47" target="_blank" rel="noopener" aria-label="Twitch">
+            <img class="social-icon" src="assets/social-icons/twitch.svg" alt="">
+          </a>
+          <a href="https://rumble.com/kritix" target="_blank" rel="noopener" aria-label="Rumble">
+            <img class="social-icon" src="assets/social-icons/rumble.svg" alt="">
+          </a>
+        </nav>
+        <div class="policy-links" aria-label="Policy links">
+          <a href="index.html#safety">Privacy & safety rules</a>
+          <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="cookies.html">Cookies</a><a href="upload-terms.html">Upload Terms</a><a href="affiliate-disclosure.html">Affiliate Disclosure</a>
+          <a href="#privacy-settings" data-open-consent>Privacy settings</a>
+          <a href="build-log.html">Build log</a>
+        </div>
+      </div>
+      <form class="footer-subscribe">
+        <h3>Join my mailing list</h3>
+        <label>
+          <span>Email</span>
+          <input type="email" placeholder="Enter your email here*" aria-label="Email address">
+        </label>
+        <button type="button">Subscribe Now</button>
+        <small>(c) 2035 by Jacques Burger</small>
+      </form>
+      <a class="back-top" href="#home">Back to top</a>
+    </footer>
+
+    <div class="modal" data-post-modal aria-hidden="true">
+      <div class="modal-backdrop" data-close-post></div>
+      <form class="post-modal" data-post-form role="dialog" aria-modal="true" aria-label="Create forum post">
+        <header>
+          <h2>Create thread</h2>
+          <button type="button" aria-label="Close" data-close-post>Close</button>
+        </header>
+        <label>
+          <span>Title</span>
+          <input name="title" type="text" placeholder="Thread title" required>
+        </label>
+        <label>
+          <span>Category</span>
+          <select name="category">
+            <option>General</option>
+            <option>Gear</option>
+            <option>Setup</option>
+            <option>Files</option>
+          </select>
+        </label>
+        <label>
+          <span>Message</span>
+          <textarea name="message" rows="4" placeholder="Start the discussion" required></textarea>
+        </label>
+        <p class="modal-status" data-post-status role="status"></p>
+        <button class="button primary" type="submit">Publish Thread</button>
+      </form>
+    </div>
+
+    <div class="modal support-modal-shell" data-support-modal aria-hidden="true">
+      <div class="modal-backdrop" data-close-support></div>
+      <div class="support-modal" role="dialog" aria-modal="true" aria-label="Support KriTix">
+        <header>
+          <div>
+            <p class="eyebrow">U N L O C K</p>
+            <h2 data-support-title>Unlock KriTix access</h2>
+          </div>
+          <button type="button" aria-label="Close" data-close-support>Close</button>
+        </header>
+        <p data-support-copy>Choose a support option. This is a prototype popup until the final membership platform is selected.</p>
+        <div class="support-payment-grid">
+          <a href="https://www.paypal.com/paypalme/Kritix47/" target="_blank" rel="noopener">
+            <span>PayPal</span>
+            <strong>Open</strong>
+          </a>
+          <a href="https://streamlabs.com/jacquesburger/tip" target="_blank" rel="noopener">
+            <span>StreamLabs</span>
+            <strong>Open</strong>
+          </a>
+        </div>
+        <small>After payment, access and Discord roles are still assigned manually in this prototype.</small>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
+
