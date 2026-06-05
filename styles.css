@@ -3339,6 +3339,34 @@ body.light-theme .page-card {
   overflow-wrap: break-word;
 }
 
+.locked-preview-card {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(179, 159, 121, 0.045)),
+    rgba(15, 15, 16, 0.82);
+}
+
+.locked-preview-card::after {
+  content: "Preview";
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  padding: 5px 8px;
+  border: 1px solid rgba(179, 159, 121, 0.34);
+  border-radius: 999px;
+  color: var(--gold-light);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.locked-preview-panel {
+  border-color: rgba(179, 159, 121, 0.34);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(179, 159, 121, 0.18), transparent 42%),
+    rgba(15, 15, 16, 0.82);
+}
+
 .page-panel ul {
   margin: 0;
   padding-left: 18px;
