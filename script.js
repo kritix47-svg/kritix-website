@@ -75,22 +75,25 @@ const products = [
 
 const affiliatePicks = [
   {
-    title: "PC Hardware",
-    category: "Performance",
-    description: "GPUs, CPUs, monitors, keyboards, mice, chairs, and upgrades that fit the KriTix setup lane.",
-    accent: "PC"
+    title: "Performance Setup",
+    category: "PC Hardware",
+    description: "Monitors, mice, keyboards, headsets, chairs, and upgrade ideas that fit the tactical FPS and creator setup lane.",
+    accent: "PC",
+    status: "Curated list"
   },
   {
-    title: "Streaming Equipment",
+    title: "Stream Desk",
     category: "Creator Gear",
-    description: "Mics, cameras, lighting, capture cards, stream decks, audio gear, and desk setup equipment.",
-    accent: "Stream"
+    description: "Mics, cameras, lighting, capture cards, stream controls, and audio gear for cleaner clips and livestreams.",
+    accent: "Live",
+    status: "Creator tools"
   },
   {
-    title: "Gaming Deals",
-    category: "Games & Services",
-    description: "FPS games, DLC, server hosting, subscriptions, editing tools, overlays, and clip services.",
-    accent: "FPS"
+    title: "Games And Services",
+    category: "FPS Library",
+    description: "Game deals, server hosting, editing tools, overlays, and clip services that make sense for the KriTix community.",
+    accent: "FPS",
+    status: "Links pending"
   }
 ];
 
@@ -441,10 +444,10 @@ function renderAffiliatePicks() {
         <span>${pick.accent}</span>
       </div>
       <div>
-        <small>${pick.category}</small>
+        <small>${pick.category} / ${pick.status}</small>
         <h3>${pick.title}</h3>
         <p>${pick.description}</p>
-        <button type="button" disabled>Links coming soon</button>
+        <a class="button ghost" href="affiliate-disclosure.html">How picks work</a>
       </div>
     </article>
   `).join("");
