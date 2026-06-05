@@ -2033,6 +2033,7 @@ body.light-theme .community-upload-badges span {
 .clip-card h3 {
   margin: 0;
   font-size: clamp(1.35rem, 2vw, 1.8rem);
+  overflow-wrap: anywhere;
 }
 
 .clip-card p {
@@ -2049,6 +2050,10 @@ body.light-theme .community-upload-badges span {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+.clip-card .community-clip-meta {
+  margin-top: 2px;
 }
 
 .community-clip-card.featured {

@@ -486,15 +486,19 @@ function renderClips(extraClips = []) {
       ? `<video src="${escapeHtml(clip.src)}" controls playsinline preload="metadata"></video>`
       : `<div class="clip-placeholder"><span>Clip</span></div>`;
     const action = clip.url
-      ? `<a class="clip-link" href="${escapeHtml(clip.url)}" target="_blank" rel="noopener">Open clip</a>`
+      ? `<a class="clip-link" href="${escapeHtml(clip.url)}" target="_blank" rel="noopener">Watch source</a>`
       : "";
     return `
       <article class="clip-card reveal visible${index === 0 ? " featured" : ""}">
         ${media}
         <div>
-          <span>${platform} / ${game}</span>
+          <span>${platform} / Official clip</span>
           <h3>${title}</h3>
           <p>${description}</p>
+          <div class="community-clip-meta">
+            <span>${game}</span>
+            <span>Public source</span>
+          </div>
           ${action}
         </div>
       </article>
