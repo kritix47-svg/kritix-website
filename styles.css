@@ -1675,11 +1675,30 @@ body.light-theme .support-card .access-button {
 .tier-page-card {
   position: relative;
   overflow: hidden;
+  background:
+    radial-gradient(circle at 86% 14%, rgba(179, 159, 121, 0.14), transparent 30%),
+    rgba(15, 15, 16, 0.82);
 }
 
 .tier-page-card > *:not(.tier-card-badge) {
   position: relative;
   z-index: 1;
+}
+
+.tier-page-card span {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 28px;
+  align-items: center;
+  padding: 0 10px;
+  border: 1px solid rgba(179, 159, 121, 0.4);
+  border-radius: 999px;
+  background: rgba(179, 159, 121, 0.1);
+  color: var(--gold-light);
+}
+
+.tier-page-card h3 {
+  margin-top: 10px;
 }
 
 .tier-price {
