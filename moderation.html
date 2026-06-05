@@ -40,7 +40,7 @@
         <div>
           <p class="eyebrow">M O D E R A T I O N  C O N S O L E</p>
           <h1>Content queue.</h1>
-          <p class="hero-copy">Uploads, comments, and community safety actions.</p>
+          <p class="hero-copy">Review URL-only clip submissions, comments, and community safety actions before anything becomes public.</p>
         </div>
         <div class="control-kpis" aria-label="Moderation status">
           <article><span>Uploads</span><strong data-mod-kpi-uploads>--</strong></article>
@@ -58,6 +58,11 @@
             <button class="button ghost" type="button" data-refresh-moderation>Refresh</button>
           </div>
           <p data-moderation-status role="status">Loading moderation queue...</p>
+          <div class="control-command-strip moderation-command-strip" aria-label="Moderation rules">
+            <span>Pending stays hidden</span>
+            <span>Trusted URLs only</span>
+            <span>14-day public clips</span>
+          </div>
           <div class="moderation-grid">
             <section class="moderation-column">
               <h3>Uploads</h3>

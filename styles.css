@@ -4004,6 +4004,28 @@ body.light-theme .control-kpis article {
   text-transform: uppercase;
 }
 
+.control-command-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.control-command-strip span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid rgba(179, 159, 121, 0.3);
+  border-radius: 999px;
+  background: rgba(179, 159, 121, 0.08);
+  color: var(--gold-light);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
 .control-body .admin-section {
   align-items: start;
   gap: 14px;
@@ -4099,6 +4121,10 @@ body.light-theme.control-body .analytics-summary-grid article {
 
 .control-body .moderation-grid {
   grid-template-columns: minmax(0, 1.15fr) minmax(340px, 0.85fr);
+}
+
+.moderation-command-strip {
+  margin: 2px 0 14px;
 }
 
 .control-body .moderation-column {
