@@ -503,12 +503,21 @@ function renderCommunityClips(clips = []) {
   if (!communityClipGrid) return;
   if (!clips.length) {
     communityClipGrid.innerHTML = `
-      <article class="clip-card reveal visible community-empty-card">
-        <div class="clip-placeholder"><span>Community</span></div>
-        <div>
-          <span>Approved uploads / 14 days</span>
-          <h3>No community clips yet</h3>
-          <p>Approved member uploads will appear here after moderation.</p>
+      <article class="community-empty-card reveal visible">
+        <div class="clip-placeholder community-url-preview community-empty-preview">
+          <span>Community</span>
+          <strong>URL wall</strong>
+        </div>
+        <div class="community-empty-copy">
+          <span class="community-kicker">Approved uploads / 14 days</span>
+          <h3>Your clip could be first</h3>
+          <p>Submit a public YouTube, TikTok, Twitch, Kick, Facebook, Instagram, X, or Rumble URL from File Share. Approved clips appear here after moderation.</p>
+          <div class="community-clip-meta">
+            <span>URL-only</span>
+            <span>Hidden until approved</span>
+            <span>14 days live</span>
+          </div>
+          <a class="clip-link" href="file-share.html">Submit a clip URL</a>
         </div>
       </article>
     `;
@@ -519,20 +528,33 @@ function renderCommunityClips(clips = []) {
     const member = escapeHtml(clip.member || "Community member");
     const likes = Number(clip.likes || 0);
     const platform = escapeHtml(clip.platform || (clip.sourceType === "url" ? "Clip URL" : "Community"));
-    const game = clip.game ? ` / ${escapeHtml(clip.game)}` : "";
+    const game = escapeHtml(clip.game || "KriTix");
+    const uploaded = clip.createdAt ? `Uploaded ${escapeHtml(formatShortDate(clip.createdAt))}` : "Approved clip";
+    const likeLabel = `${likes} like${likes === 1 ? "" : "s"}`;
+    const featureLabel = index === 0 ? "Featured by likes" : "Community upload";
     const media = clip.mediaUrl
       ? `<video src="${escapeHtml(clip.mediaUrl)}" controls playsinline preload="metadata"></video>`
-      : `<a class="clip-placeholder clip-url-placeholder" href="${escapeHtml(clip.sourceUrl || "#")}" target="_blank" rel="noopener"><span>${platform}</span></a>`;
+      : `<a class="clip-placeholder clip-url-placeholder community-url-preview" href="${escapeHtml(clip.sourceUrl || "#")}" target="_blank" rel="noopener" aria-label="Open ${title}">
+          <em>${index === 0 ? "Featured clip" : "Community clip"}</em>
+          <span>${platform}</span>
+          <strong>URL clip</strong>
+        </a>`;
     const action = clip.sourceUrl
-      ? `<a class="clip-link" href="${escapeHtml(clip.sourceUrl)}" target="_blank" rel="noopener">Open source</a>`
+      ? `<a class="clip-link" href="${escapeHtml(clip.sourceUrl)}" target="_blank" rel="noopener">Watch clip</a>`
       : "";
     return `
       <article class="clip-card community-clip-card reveal visible${index === 0 ? " featured" : ""}">
         ${media}
         <div>
-          <span>${index === 0 ? "Most liked" : "Community upload"} / ${member}</span>
+          <span class="community-kicker">${featureLabel} / ${member}</span>
           <h3>${title}</h3>
-          <p>${platform}${game} / ${likes} member like${likes === 1 ? "" : "s"} / visible for 14 days.</p>
+          <p>${uploaded}. ${platform} clip for ${game}, visible for 14 days after approval.</p>
+          <div class="community-clip-meta">
+            <span>${platform}</span>
+            <span>${game}</span>
+            <span>${likeLabel}</span>
+            <span>14 days</span>
+          </div>
           <div class="clip-action-row">
             ${action}
             <button class="clip-link" type="button" data-like-upload="${escapeHtml(clip.id)}">Like clip</button>
