@@ -150,12 +150,17 @@ img {
   gap: 20px;
   padding: 14px clamp(18px, 4vw, 54px);
   border-bottom: 1px solid var(--border);
-  background: rgba(0, 0, 0, 0.72);
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.86), rgba(0, 0, 0, 0.66)),
+    rgba(0, 0, 0, 0.72);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.26);
   backdrop-filter: blur(18px);
 }
 
 body.light-theme .site-header {
-  background: rgba(248, 245, 239, 0.78);
+  background:
+    linear-gradient(180deg, rgba(248, 245, 239, 0.92), rgba(248, 245, 239, 0.74)),
+    rgba(248, 245, 239, 0.78);
 }
 
 .brand {
@@ -202,6 +207,11 @@ body.light-theme .brand-mark {
   font-size: 0.83rem;
   font-weight: 800;
   text-transform: uppercase;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.site-nav a:hover {
+  transform: translateY(-1px);
 }
 
 .site-nav a[href$="support.html"] {
@@ -587,6 +597,18 @@ body.light-theme .role-badge {
   min-height: auto;
   padding-top: clamp(46px, 6vw, 80px);
   padding-bottom: clamp(48px, 6vw, 86px);
+  isolation: isolate;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -2;
+  background:
+    radial-gradient(circle at 74% 18%, rgba(179, 159, 121, 0.18), transparent 28%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 48%);
+  pointer-events: none;
 }
 
 .hero-layout {
@@ -775,6 +797,7 @@ h3 {
   border-radius: 7px;
   background: rgba(255, 255, 255, 0.05);
   color: var(--muted);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
 }
 
 .signal-row strong,
@@ -791,6 +814,8 @@ h3 {
 }
 
 .hero-status-strip a {
+  position: relative;
+  overflow: hidden;
   display: grid;
   gap: 3px;
   min-height: 74px;
@@ -807,6 +832,15 @@ h3 {
   transform: translateY(-2px);
   border-color: rgba(179, 159, 121, 0.72);
   box-shadow: 0 0 30px rgba(179, 159, 121, 0.14);
+}
+
+.hero-status-strip a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(218, 196, 144, 0.8), transparent);
+  opacity: 0.64;
 }
 
 .hero-status-strip small {
@@ -845,10 +879,25 @@ body.light-theme .discord-widget {
 }
 
 .hero-panel {
+  position: relative;
   width: min(100%, 310px);
   justify-self: end;
   padding: 18px;
   overflow: hidden;
+}
+
+.hero-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-top: 2px solid rgba(218, 196, 144, 0.48);
+  background: radial-gradient(circle at 90% 10%, rgba(179, 159, 121, 0.16), transparent 32%);
+  pointer-events: none;
+}
+
+.hero-panel > * {
+  position: relative;
+  z-index: 1;
 }
 
 .hero-panel .panel-top {
@@ -861,6 +910,13 @@ body.light-theme .discord-widget {
 
 .hero-panel .status-grid div {
   padding: 12px 14px;
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+.hero-panel .status-grid div:hover {
+  transform: translateY(-2px);
+  border-color: rgba(179, 159, 121, 0.48);
+  background: rgba(179, 159, 121, 0.08);
 }
 
 .hero-panel .status-grid strong {
