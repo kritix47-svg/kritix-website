@@ -2393,6 +2393,29 @@ body.light-theme .upload-confirmation strong {
   align-items: stretch;
 }
 
+.trusted-platform-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 820px;
+  margin-top: 22px;
+}
+
+.trusted-platform-strip span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 11px;
+  border: 1px solid rgba(179, 159, 121, 0.34);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.055);
+  color: var(--gold-light);
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
 .upload-dashboard-panel,
 .file-share-profile,
 .file-share-history {
